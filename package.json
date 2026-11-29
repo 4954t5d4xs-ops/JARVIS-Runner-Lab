@@ -1,0 +1,13 @@
+{
+  "name": "jarvis-runner-lab",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Minimal GitHub Actions runner diagnostics",
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build-check.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
