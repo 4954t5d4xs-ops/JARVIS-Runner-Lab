@@ -1,6 +1,6 @@
 # JARVIS Runner Lab — Project Status
 
-**Snapshot date:** 2026-12-11  
+**Snapshot date:** 2026-12-12  
 **Repository:** `4954t5d4xs-ops/JARVIS-Runner-Lab`  
 **Default branch:** `main`
 
@@ -10,8 +10,9 @@ A small public diagnostic repository used to test GitHub-hosted Actions runner s
 
 ## Current workflows
 
-- `.github/workflows/runner-diagnostics.yml`: manual dispatch and push to `main`; records runner allocation, OS/architecture, Node/npm versions, disk availability, runs minimal tests, and executes the structure check.
-- `.github/workflows/lockfile-generation.yml`: generates a lockfile from a checked-in JARVIS manifest fixture and commits the result to this repository.
+- `.github/workflows/runner-diagnostics.yml`: manual dispatch and push to `main`; records runner allocation, OS/architecture, Node/npm versions, disk availability, runs minimal tests, and executes the structure check. It does not trigger on pull requests.
+- `.github/workflows/lockfile-generation.yml`: runs only when that workflow file changes on `main`; generates a lockfile from a checked-in JARVIS manifest fixture and commits the result to this repository.
+- There is no general pull-request CI workflow in this lab. A documentation PR therefore receives no automatic test run; manual diagnostics can be run from the Actions tab when appropriate.
 
 The lockfile-generation workflow has write permission to repository contents. Keep that permission scoped to this isolated lab; do not copy it into production application workflows.
 
