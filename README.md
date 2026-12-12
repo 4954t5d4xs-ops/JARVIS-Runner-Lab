@@ -35,4 +35,4 @@ A successful run proves only that this diagnostic repository obtained a runner a
 
 ## Safety
 
-This repository intentionally contains no application source, credentials, tokens, uploaded media, customer records, or secrets. Do not add secrets or private application code here. Keep write permissions limited to the lockfile-generation workflow that requires them.
+This repository intentionally contains no application source, credentials, tokens, uploaded media, customer records, or secrets. Do not add secrets or private application code here. The lockfile-generation workflow has repository write permission and pushes only `lockfile-input/package-lock.json`, generated from a minimal manifest embedded in the workflow; its trigger is limited to changes to that workflow file on `main`. Keep that write permission scoped to this isolated lab.
