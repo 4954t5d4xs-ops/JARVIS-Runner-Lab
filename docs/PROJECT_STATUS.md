@@ -11,7 +11,7 @@ A small public diagnostic repository used to test GitHub-hosted Actions runner s
 ## Current workflows
 
 - `.github/workflows/runner-diagnostics.yml`: manual dispatch and push to `main`; records runner allocation, OS/architecture, Node/npm versions, disk availability, runs minimal tests, and executes the structure check. It does not trigger on pull requests.
-- `.github/workflows/lockfile-generation.yml`: runs only when that workflow file changes on `main`; generates a lockfile from a checked-in JARVIS manifest fixture and commits the result to this repository.
+- `.github/workflows/lockfile-generation.yml`: runs only when that workflow file changes on `main`; writes an inline, minimal JARVIS package manifest into a temporary `lockfile-input/` directory, generates `lockfile-input/package-lock.json`, validates its package name and lockfile version, then commits and pushes that lockfile. The manifest is embedded in the workflow rather than read from a separate checked-in fixture file.
 - There is no general pull-request CI workflow in this lab. A documentation PR therefore receives no automatic test run; manual diagnostics can be run from the Actions tab when appropriate.
 
 The lockfile-generation workflow has write permission to repository contents. Keep that permission scoped to this isolated lab; do not copy it into production application workflows.
